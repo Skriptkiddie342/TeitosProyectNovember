@@ -1,6 +1,16 @@
-import { pedir } from "./api.js";
+import { pedir, pedirUno } from "./api.js";
+import { supabase } from "./supabase.js";
 
-// Pide todas las convocatorias (GET). signal sirve para cancelar la petición.
-export function obtenerConvocatorias(signal) {
-  return pedir("/convocatorias", { signal });
+export function obtenerConvocatorias(signal, filtros = {}) {
+  return pedir(
+    supabase.from("convocatorias").select("*").match(filtros).order("id"),
+    signal,
+  );
+}
+
+export function obtenerConvocatoria(id, signal) {
+  return pedirUno(
+    supabase.from("convocatorias").select("*").eq("id", id),
+    signal,
+  );
 }

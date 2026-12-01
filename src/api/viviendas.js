@@ -1,35 +1,52 @@
-import { pedir } from "./api.js";
+import { pedir, pedirTodas, pedirUno, responder } from "./api.js";
+import { supabase } from "./supabase.js";
 
-// Ruta de las viviendas que no están adjudicadas.
-const LIBRES = "/viviendas?adjudicada=false";
+function libres() {
+  return supabase
+    .from("viviendas")
+    .select("*")
+    .eq("adjudicada", false)
+    .order("id");
+}
 
-// Pide todas las viviendas libres (GET).
 export function obtenerViviendasLibres(signal) {
-  return pedir(LIBRES, { signal });
+  return pedirTodas(libres, signal);
 }
 
-// Devuelve cuántas viviendas libres hay, sin descargarlas todas.
-// Pide una página de una sola vivienda: el total llega en items.
 export async function contarViviendasLibres(signal) {
-  const pagina = await pedir(`${LIBRES}&_page=1&_per_page=1`, { signal });
-  return pagina.items;
+  const { count } = await responder(
+    supabase
+      .from("viviendas")
+      .select("*", { count: "exact", head: true })
+      .eq("adjudicada", false),
+    signal,
+  );
+  return count;
 }
 
-// Pide varias viviendas a partir de una lista de ids. Promise.all lanza todas
-// las peticiones a la vez y espera a que terminen.
-// Cada una en su petición: ?id=478 no encuentra nada, porque json-server lo
-// busca como número y el id es texto. Las que no existen se omiten.
-export async function obtenerViviendas(ids, signal) {
-  const unicos = [...new Set(ids.map(String))];
-  const viviendas = await Promise.all(
-    unicos.map(async (id) => {
-      try {
-        return await pedir(`/viviendas/${encodeURIComponent(id)}`, { signal });
-      } catch (error) {
-        if (error.estado === 404) return null;
-        throw error;
-      }
-    }),
+export function obtenerVivienda(id, signal) {
+  return pedirUno(supabase.from("viviendas").select("*").eq("id", id), signal);
+}
+
+export function obtenerViviendasDeConvocatoria(id, signal) {
+  return pedirTodas(
+    () =>
+      supabase
+        .from("viviendas")
+        .select("*")
+        .eq("convocatoriaId", id)
+        .order("id"),
+    signal,
   );
-  return viviendas.filter((vivienda) => vivienda !== null);
+}
+
+export async function obtenerViviendas(ids, signal) {
+  const unicos = [...new Set(ids.map(String))].filter((id) =>
+    /^\d+$/.test(id),
+  );
+  if (unicos.length === 0) return [];
+  return pedir(
+    supabase.from("viviendas").select("*").in("id", unicos).order("id"),
+    signal,
+  );
 }

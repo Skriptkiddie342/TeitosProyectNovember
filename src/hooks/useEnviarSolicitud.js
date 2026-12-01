@@ -50,10 +50,10 @@ function mensajeDe(error, editando) {
   if (error.message === PLAZO_CERRADO) return PLAZO_CERRADO;
   if (error.estado === 404) {
     return editando === null
-      ? "El servidor no tiene la colección solicitudes. Ejecuta npm run reset-datos y vuelve a intentarlo."
+      ? "No se encuentra la tabla solicitudes en Supabase. Revisa la configuración y vuelve a intentarlo."
       : "Esta solicitud ya no existe: se ha retirado.";
   }
-  return "No se ha podido guardar. Comprueba que el servidor está en marcha y vuelve a intentarlo. Tu borrador sigue guardado.";
+  return "No se ha podido guardar. Comprueba la conexión y vuelve a intentarlo. Tu borrador sigue guardado.";
 }
 
 // Hook para enviar el formulario. Devuelve la función enviar, si se está

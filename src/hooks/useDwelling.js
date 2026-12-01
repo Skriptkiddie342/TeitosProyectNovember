@@ -1,37 +1,24 @@
 import { useState, useEffect } from "react";
-import { API } from "../api/api.js";
+import { obtenerVivienda } from "../api/viviendas.js";
 
-// Hook que carga una vivienda por su id. Devuelve la vivienda y el estado:
-// cargando, ok, noexiste o error.
 export default function useDwelling(id) {
   const [vivienda, setVivienda] = useState(null);
   const [estado, setEstado] = useState("cargando");
 
-  // Hace la petición al entrar y cada vez que cambia el id.
   useEffect(() => {
     const controller = new AbortController();
     setEstado("cargando");
 
-    fetch(`${API}/viviendas/${id}`, { signal: controller.signal })
-      .then((res) => {
-        if (res.status === 404) {
-          setEstado("noexiste");
-          return null;
-        }
-        if (!res.ok) throw new Error("Error del servidor");
-        return res.json();
-      })
+    obtenerVivienda(id, controller.signal)
       .then((data) => {
-        if (data) {
-          setVivienda(data);
-          setEstado("ok");
-        }
+        setVivienda(data);
+        setEstado("ok");
       })
       .catch((error) => {
-        if (error.name !== "AbortError") setEstado("error");
+        if (error.name === "AbortError") return;
+        setEstado(error.estado === 404 ? "noexiste" : "error");
       });
 
-    // Al salir de la pantalla se cancela la petición.
     return () => controller.abort();
   }, [id]);
 
