@@ -59,6 +59,14 @@
   border-radius: 50%;
 }
 
+.foto {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
 .nombre {
   max-width: 160px;
   overflow: hidden;

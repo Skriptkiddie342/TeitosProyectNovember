@@ -23,6 +23,7 @@ export default function Header() {
   const { usuario } = useSesion();
   const navegar = useNavigate();
   const nombre = nombreDe(usuario);
+  const foto = usuario?.user_metadata?.avatar_url;
 
   async function salir() {
     setMenuAbierto(false);
@@ -54,9 +55,18 @@ export default function Header() {
 
       {usuario ? (
         <div className={styles.usuario}>
-          <span className={styles.inicial} aria-hidden="true">
-            {nombre.charAt(0).toUpperCase()}
-          </span>
+          {foto ? (
+            <img
+              className={styles.foto}
+              src={foto}
+              alt=""
+              referrerPolicy="no-referrer"
+            />
+          ) : (
+            <span className={styles.inicial} aria-hidden="true">
+              {nombre.charAt(0).toUpperCase()}
+            </span>
+          )}
           <span className={styles.nombre} title={nombre}>
             {nombre}
           </span>
