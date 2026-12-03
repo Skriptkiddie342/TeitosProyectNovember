@@ -9,6 +9,8 @@ import CallPage from "./pages/CallPage.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Solicitud from "./pages/Solicitud.jsx";
 import MisSolicitudes from "./pages/MisSolicitudes.jsx";
+import Entrar from "./pages/Entrar.jsx";
+import Registro from "./pages/Registro.jsx";
 
 // Une cada dirección (URL) con su página. Todas van dentro de Layout, así que
 // comparten cabecera y pie. ":id" es una parte variable y "*" recoge cualquier
@@ -22,6 +24,8 @@ function App() {
         <Route path="/viviendas/:id" element={<DwellingPage />} />
         <Route path="/convocatorias" element={<Calls />} />
         <Route path="/convocatorias/:id" element={<CallPage />} />
+        <Route path="/entrar" element={<Entrar />} />
+        <Route path="/registro" element={<Registro />} />
         <Route element={<RutaPrivada />}>
           <Route path="/solicitud" element={<Solicitud />} />
           <Route path="/mi-solicitud" element={<MisSolicitudes />} />
