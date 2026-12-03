@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { cerrarSesion } from "../api/auth.js";
 import { useBorrador } from "../context/BorradorContext.jsx";
+import { useSesion } from "../context/SesionContext.jsx";
 import styles from "./Header.module.css";
 
 // Enlaces del menú.
@@ -17,6 +19,15 @@ export default function Header() {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const { borrador } = useBorrador();
   const elegidas = borrador.viviendas.length;
+  const { usuario } = useSesion();
+  const navegar = useNavigate();
+  const nombre = usuario?.user_metadata?.nombre || usuario?.email || "";
+
+  async function salir() {
+    setMenuAbierto(false);
+    navegar("/");
+    await cerrarSesion().catch(() => null);
+  }
 
   // Texto de cada enlace.
   // Junto a "Solicitud", cuántas viviendas hay elegidas.
@@ -39,6 +50,24 @@ export default function Header() {
           </NavLink>
         ))}
       </nav>
+
+      {usuario ? (
+        <div className={styles.usuario}>
+          <span className={styles.inicial} aria-hidden="true">
+            {nombre.charAt(0).toUpperCase()}
+          </span>
+          <span className={styles.nombre} title={nombre}>
+            {nombre}
+          </span>
+          <button type="button" className={styles.salir} onClick={salir}>
+            Salir
+          </button>
+        </div>
+      ) : (
+        <Link to="/entrar" className={styles.entrar}>
+          Entrar
+        </Link>
+      )}
 
       <button
         type="button"
