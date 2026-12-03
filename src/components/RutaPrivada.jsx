@@ -9,9 +9,8 @@ export default function RutaPrivada() {
 
   if (cargando) return <p className={styles.estado}>Cargando…</p>;
   if (!usuario) {
-    return (
-      <Navigate to={rutaConVolver("/entrar", pathname + search)} replace />
-    );
+    const actual = pathname === "/" ? null : pathname + search;
+    return <Navigate to={rutaConVolver("/registro", actual)} replace />;
   }
   return <Outlet />;
 }
