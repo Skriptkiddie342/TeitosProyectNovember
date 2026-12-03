@@ -23,6 +23,7 @@
   display: flex;
   flex: 1;
   justify-content: space-around;
+  gap: var(--espacio-4);
 }
 
 .nav a,
@@ -30,6 +31,10 @@
   font-weight: 600;
   color: var(--color-primario);
   text-decoration: none;
+}
+
+.nav a {
+  white-space: nowrap;
 }
 
 .nav a:hover,
@@ -119,7 +124,7 @@
   border-radius: 0 0 var(--radio) var(--radio);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .nav {
     display: none;
   }
