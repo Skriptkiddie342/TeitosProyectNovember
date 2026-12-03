@@ -64,8 +64,8 @@ export default function Header() {
           </button>
         </div>
       ) : (
-        <Link to="/entrar" className={styles.entrar}>
-          Entrar
+        <Link to="/registro" className={styles.entrar}>
+          Registrarse
         </Link>
       )}
 
