@@ -33,7 +33,7 @@ export default function Entrar() {
 
       {redirigido && (
         <p className={styles.aviso} role="status">
-          Necesitas una cuenta para ver las viviendas y convocatorias.
+          Necesitas una cuenta para acceder a esta sección.
         </p>
       )}
 
