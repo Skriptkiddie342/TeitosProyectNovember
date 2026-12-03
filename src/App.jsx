@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout.jsx";
+import RutaPrivada from "./components/RutaPrivada.jsx";
 import Principal from "./pages/Principal.jsx";
 import Buscador from "./pages/Buscador.jsx";
 import DwellingPage from "./pages/DwellingPage.jsx";
@@ -21,8 +22,10 @@ function App() {
         <Route path="/viviendas/:id" element={<DwellingPage />} />
         <Route path="/convocatorias" element={<Calls />} />
         <Route path="/convocatorias/:id" element={<CallPage />} />
-        <Route path="/solicitud" element={<Solicitud />} />
-        <Route path="/mi-solicitud" element={<MisSolicitudes />} />
+        <Route element={<RutaPrivada />}>
+          <Route path="/solicitud" element={<Solicitud />} />
+          <Route path="/mi-solicitud" element={<MisSolicitudes />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
