@@ -57,6 +57,17 @@
   cursor: progress;
 }
 
+.google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+}
+
+.logo {
+  flex-shrink: 0;
+}
+
 .separador {
   display: flex;
   align-items: center;
