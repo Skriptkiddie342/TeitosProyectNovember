@@ -48,6 +48,15 @@ export function iniciarSesion(correo, contrasena) {
   );
 }
 
+export function entrarConGoogle(volver) {
+  return ejecutar(
+    supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: window.location.origin + volver },
+    }),
+  );
+}
+
 export function cerrarSesion() {
   return ejecutar(supabase.auth.signOut());
 }
