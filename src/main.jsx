@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import { BorradorProvider } from "./context/BorradorContext.jsx";
+import { SesionProvider } from "./context/SesionContext.jsx";
 import "./styles/index.css";
 
 // Arranca la aplicación dentro del <div id="root"> de index.html. BrowserRouter
@@ -11,9 +12,11 @@ import "./styles/index.css";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter useTransitions={false}>
-      <BorradorProvider>
-        <App />
-      </BorradorProvider>
+      <SesionProvider>
+        <BorradorProvider>
+          <App />
+        </BorradorProvider>
+      </SesionProvider>
     </BrowserRouter>
   </StrictMode>,
 );
