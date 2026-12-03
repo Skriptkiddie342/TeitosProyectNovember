@@ -17,6 +17,7 @@ import {
   validarHogar,
   validarPersonales,
 } from "../reglas/solicitud.js";
+import { nombreDe } from "../reglas/cuenta.js";
 import { buscarPorId } from "../utils/ids.js";
 import styles from "./SolicitudForm.module.css";
 
@@ -73,10 +74,11 @@ function SolicitudForm() {
 
   useEffect(() => {
     if (!usuario) return;
+    const nombre = nombreDe(usuario);
     dispatch({
       type: "precargar",
       datos: {
-        nombre: usuario.user_metadata?.nombre ?? "",
+        nombre: nombre === usuario.email ? "" : nombre,
         correo: usuario.email ?? "",
       },
     });

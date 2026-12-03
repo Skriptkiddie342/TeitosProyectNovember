@@ -36,3 +36,10 @@ export function validarRegistro({ nombre, correo, contrasena, repetida }) {
     repetida: repetida === contrasena ? null : "Las contraseñas no coinciden.",
   });
 }
+
+export function nombreDe(usuario) {
+  const datos = usuario?.user_metadata ?? {};
+  return (
+    datos.nombre || datos.full_name || datos.name || usuario?.email || ""
+  );
+}

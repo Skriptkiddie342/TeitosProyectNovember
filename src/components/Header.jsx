@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { cerrarSesion } from "../api/auth.js";
 import { useBorrador } from "../context/BorradorContext.jsx";
 import { useSesion } from "../context/SesionContext.jsx";
+import { nombreDe } from "../reglas/cuenta.js";
 import styles from "./Header.module.css";
 
 // Enlaces del menú.
@@ -21,7 +22,7 @@ export default function Header() {
   const elegidas = borrador.viviendas.length;
   const { usuario } = useSesion();
   const navegar = useNavigate();
-  const nombre = usuario?.user_metadata?.nombre || usuario?.email || "";
+  const nombre = nombreDe(usuario);
 
   async function salir() {
     setMenuAbierto(false);
