@@ -45,62 +45,35 @@ export default function Header() {
         <p className={styles.lema}>Portal de alquiler público asequible</p>
       </div>
 
+      <nav className={styles.nav} aria-label="Principal">
+        {enlaces.map((enlace) => (
+          <NavLink key={enlace.to} to={enlace.to} end={enlace.to === "/"}>
+            {texto(enlace)}
+          </NavLink>
+        ))}
+      </nav>
+
       {usuario ? (
-        <>
-          <nav className={styles.nav} aria-label="Principal">
-            {enlaces.map((enlace) => (
-              <NavLink key={enlace.to} to={enlace.to} end={enlace.to === "/"}>
-                {texto(enlace)}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className={styles.usuario}>
-            {foto ? (
-              <img
-                className={styles.foto}
-                src={foto}
-                alt=""
-                referrerPolicy="no-referrer"
-              />
-            ) : (
-              <span className={styles.inicial} aria-hidden="true">
-                {nombre.charAt(0).toUpperCase()}
-              </span>
-            )}
-            <span className={styles.nombre} title={nombre}>
-              {nombre}
+        <div className={styles.usuario}>
+          {foto ? (
+            <img
+              className={styles.foto}
+              src={foto}
+              alt=""
+              referrerPolicy="no-referrer"
+            />
+          ) : (
+            <span className={styles.inicial} aria-hidden="true">
+              {nombre.charAt(0).toUpperCase()}
             </span>
-            <button type="button" className={styles.salir} onClick={salir}>
-              Salir
-            </button>
-          </div>
-
-          <button
-            type="button"
-            className={styles.botonMenu}
-            aria-label="Menú"
-            aria-expanded={menuAbierto}
-            onClick={() => setMenuAbierto(!menuAbierto)}
-          >
-            ☰
-          </button>
-
-          {menuAbierto && (
-            <nav className={styles.menu} aria-label="Menú desplegable">
-              {enlaces.map((enlace) => (
-                <NavLink
-                  key={enlace.to}
-                  to={enlace.to}
-                  end={enlace.to === "/"}
-                  onClick={() => setMenuAbierto(false)}
-                >
-                  {texto(enlace)}
-                </NavLink>
-              ))}
-            </nav>
           )}
-        </>
+          <span className={styles.nombre} title={nombre}>
+            {nombre}
+          </span>
+          <button type="button" className={styles.salir} onClick={salir}>
+            Salir
+          </button>
+        </div>
       ) : (
         <div className={styles.acceso}>
           <Link to="/entrar" className={styles.entrar}>
@@ -110,6 +83,31 @@ export default function Header() {
             Registrarse
           </Link>
         </div>
+      )}
+
+      <button
+        type="button"
+        className={styles.botonMenu}
+        aria-label="Menú"
+        aria-expanded={menuAbierto}
+        onClick={() => setMenuAbierto(!menuAbierto)}
+      >
+        ☰
+      </button>
+
+      {menuAbierto && (
+        <nav className={styles.menu} aria-label="Menú desplegable">
+          {enlaces.map((enlace) => (
+            <NavLink
+              key={enlace.to}
+              to={enlace.to}
+              end={enlace.to === "/"}
+              onClick={() => setMenuAbierto(false)}
+            >
+              {texto(enlace)}
+            </NavLink>
+          ))}
+        </nav>
       )}
     </header>
   );

@@ -153,7 +153,8 @@
     gap: var(--espacio-3);
   }
 
-  .usuario {
+  .usuario,
+  .acceso {
     order: 1;
     flex-basis: 100%;
     justify-content: flex-end;
