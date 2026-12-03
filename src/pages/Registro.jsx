@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import BotonGoogle from "../components/BotonGoogle.jsx";
 import Campo from "../components/Campo.jsx";
 import { registrarse } from "../api/auth.js";
 import { useSesion } from "../context/SesionContext.jsx";
@@ -135,6 +136,9 @@ export default function Registro() {
       <p className={styles.error} aria-live="assertive">
         {error}
       </p>
+
+      <p className={styles.separador}>o</p>
+      <BotonGoogle destino={destino} />
 
       <p className={styles.cambiar}>
         ¿Ya tienes cuenta? <Link to={enlace("/entrar")}>Entra</Link>
