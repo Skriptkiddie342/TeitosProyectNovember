@@ -10,7 +10,7 @@ import styles from "./Acceso.module.css";
 
 export default function Entrar() {
   const { usuario, cargando } = useSesion();
-  const { destino, enlace } = useVolver();
+  const { destino, enlace, redirigido } = useVolver();
   const navegar = useNavigate();
   const { control, errorDe, enviar, enviando, error } = useFormularioAcceso(
     { correo: "", contrasena: "" },
@@ -30,6 +30,12 @@ export default function Entrar() {
       <h1 id="titulo-acceso" className={styles.titulo}>
         Entrar
       </h1>
+
+      {redirigido && (
+        <p className={styles.aviso} role="status">
+          Necesitas una cuenta para ver las viviendas y convocatorias.
+        </p>
+      )}
 
       <form className={styles.formulario} noValidate onSubmit={enviar}>
         <Campo

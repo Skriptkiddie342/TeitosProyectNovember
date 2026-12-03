@@ -15,6 +15,7 @@ export default function useVolver() {
   const volver = parametros.get("volver");
   return {
     destino: esRutaInterna(volver) ? volver : "/",
+    redirigido: esRutaInterna(volver),
     enlace: (ruta) => rutaConVolver(ruta, volver),
   };
 }

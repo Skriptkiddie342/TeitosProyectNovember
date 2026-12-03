@@ -11,7 +11,7 @@ import styles from "./Acceso.module.css";
 
 export default function Registro() {
   const { usuario, cargando } = useSesion();
-  const { destino, enlace } = useVolver();
+  const { destino, enlace, redirigido } = useVolver();
   const navegar = useNavigate();
   const [pendiente, setPendiente] = useState(null);
   const { control, errorDe, enviar, enviando, error } = useFormularioAcceso(
@@ -55,6 +55,12 @@ export default function Registro() {
       <h1 id="titulo-acceso" className={styles.titulo}>
         Crear cuenta
       </h1>
+
+      {redirigido && (
+        <p className={styles.aviso} role="status">
+          Necesitas una cuenta para ver las viviendas y convocatorias.
+        </p>
+      )}
 
       <form className={styles.formulario} noValidate onSubmit={enviar}>
         <Campo
