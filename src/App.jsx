@@ -20,11 +20,11 @@ function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
+        <Route path="/" element={<Principal />} />
         <Route path="/entrar" element={<Entrar />} />
         <Route path="/registro" element={<Registro />} />
         <Route path="/privacidad" element={<Privacidad />} />
         <Route element={<RutaPrivada />}>
-          <Route path="/" element={<Principal />} />
           <Route path="/viviendas" element={<Buscador />} />
           <Route path="/viviendas/:id" element={<DwellingPage />} />
           <Route path="/convocatorias" element={<Calls />} />
