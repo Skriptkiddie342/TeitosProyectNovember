@@ -10,3 +10,10 @@
   margin-top: var(--espacio-5);
   border-top: 2px solid var(--color-primario);
 }
+
+.enlace {
+  display: inline-block;
+  margin-top: var(--espacio-1);
+  font-weight: 600;
+  color: var(--color-primario);
+}
