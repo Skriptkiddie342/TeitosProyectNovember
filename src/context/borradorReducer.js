@@ -70,6 +70,16 @@ export function borradorReducer(estado, accion) {
         personales: { ...personales, [accion.campo]: accion.valor },
         tocados: { ...tocados, [accion.campo]: true },
       };
+    case "precargar": {
+      const vacios = Object.entries(accion.datos).filter(
+        ([campo, valor]) => valor && personales[campo] === "",
+      );
+      if (vacios.length === 0) return estado;
+      return {
+        ...estado,
+        personales: { ...personales, ...Object.fromEntries(vacios) },
+      };
+    }
     // Se escribe en un campo del hogar.
     case "cambiar":
       return {

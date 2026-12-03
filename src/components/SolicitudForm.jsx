@@ -6,6 +6,7 @@ import PasoHogar from "./PasoHogar.jsx";
 import PasoViviendas from "./PasoViviendas.jsx";
 import PasoRevision from "./PasoRevision.jsx";
 import { useBorrador } from "../context/BorradorContext.jsx";
+import { useSesion } from "../context/SesionContext.jsx";
 import { PASOS } from "../context/borradorReducer.js";
 import useCalls from "../hooks/useCalls.js";
 import useDwellings from "../hooks/useDwellings.js";
@@ -48,6 +49,7 @@ function SolicitudForm() {
   const { enviar, enviando, error, limpiarError } = useEnviarSolicitud();
   const [confirmando, setConfirmando] = useState(false);
   const navegar = useNavigate();
+  const { usuario } = useSesion();
 
   const formulario = useRef(null);
   const foco = useRef(null);
@@ -68,6 +70,17 @@ function SolicitudForm() {
   const erroresPersonales = validarPersonales(personales);
   const erroresHogar = validarHogar(hogar);
   const errorViviendas = errorDeSeleccion(elegidas, estado);
+
+  useEffect(() => {
+    if (!usuario) return;
+    dispatch({
+      type: "precargar",
+      datos: {
+        nombre: usuario.user_metadata?.nombre ?? "",
+        correo: usuario.email ?? "",
+      },
+    });
+  }, [usuario, dispatch]);
 
   // Después de pintar, pone el foco en el elemento que se haya pedido.
   // El destino del foco puede no existir hasta que se pinta el nuevo estado.

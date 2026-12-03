@@ -37,12 +37,12 @@ async function crear(datos) {
 }
 
 // Guarda los cambios de una solicitud enviada: pide la actual, comprueba el
-// plazo y hace el PUT con los datos viejos y los nuevos encima.
+// plazo y actualiza solo los campos del formulario.
 // Cuenta el plazo de las viviendas que tenía y el de las que va a tener.
 async function modificar(id, datos) {
   const actual = await obtenerSolicitud(id);
   await comprobarPlazo([...(actual.viviendas ?? []), ...datos.viviendas]);
-  await modificarSolicitud(id, { ...actual, ...datos });
+  await modificarSolicitud(id, datos);
 }
 
 // Elige el mensaje que ve el usuario según el error que haya ocurrido.
